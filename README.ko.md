@@ -2,6 +2,8 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · 한국어
 
+[![X · @Womanhood1877](https://img.shields.io/badge/X-%40Womanhood1877-18181B?style=flat-square&labelColor=27272A)](https://x.com/Womanhood1877)
+
 SmartTube에서 재생하는 영상에 원문과 중국어 간체 자막을 함께 띄우는 Android TV용 보조 앱입니다. 영상에 제공되는 자막을 우선 사용하며, 영어 자막을 가져올 수 없을 때는 TV에서 영어 음성을 인식합니다.
 
 | TV의 SmartTube CC 메뉴 | TED 영어·중국어 자막 |

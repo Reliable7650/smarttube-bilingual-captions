@@ -2,6 +2,8 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · 日本語 · [한국어](README.ko.md)
 
+[![X · @Womanhood1877](https://img.shields.io/badge/X-%40Womanhood1877-18181B?style=flat-square&labelColor=27272A)](https://x.com/Womanhood1877)
+
 SmartTube で再生中の動画に、原文と中国語（簡体字）の字幕を重ねて表示する Android TV 用の補助アプリです。取得できる字幕を優先し、英語字幕が見つからないときはテレビ上で英語の音声を認識します。
 
 | テレビの SmartTube CC メニュー | TED の英語と中国語の字幕 |

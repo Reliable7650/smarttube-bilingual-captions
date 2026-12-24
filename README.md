@@ -2,6 +2,8 @@
 
 English · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
+[![X · @Womanhood1877](https://img.shields.io/badge/X-%40Womanhood1877-18181B?style=flat-square&labelColor=27272A)](https://x.com/Womanhood1877)
+
 I wanted to keep the English on screen with Simplified Chinese underneath while watching ABC News Live on a Sony TV. This app adds those two lines to SmartTube. If you build the patched player, you can also change the subtitles from its CC menu.
 
 | SmartTube CC menu on the TV | TED with English and Chinese |

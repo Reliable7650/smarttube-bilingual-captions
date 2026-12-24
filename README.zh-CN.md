@@ -2,6 +2,8 @@
 
 [English](README.md) · 简体中文 · [日本語](README.ja.md) · [한국어](README.ko.md)
 
+[![X · @Womanhood1877](https://img.shields.io/badge/X-%40Womanhood1877-18181B?style=flat-square&labelColor=27272A)](https://x.com/Womanhood1877)
+
 在索尼电视上看 ABC News 直播和 TED 时，我想同时看到原文和简体中文。这个工具在 SmartTube 的画面上叠两行字幕，原文在上，中文在下。用带补丁的播放器，按遥控器选 CC 就能切换，选完接着看。
 
 | SmartTube 播放界面里的 CC 菜单 | TED 原生字幕与中文同屏 |
