@@ -1,0 +1,32 @@
+name: Verify source
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+      - name: Install Android SDK platform
+        run: sdkmanager "platforms;android-37.0"
+      - name: Test the companion
+        run: |
+          python3 scripts/prepare-dependencies.py --aar-only
+          ./gradlew :app:testReleaseUnitTest --console=plain
+      - name: Check the CC patch against SmartTube 32.99s
+        run: |
+          git clone --depth 1 --branch 32.99s https://github.com/yuliskov/SmartTube.git "$RUNNER_TEMP/smarttube"
+          git -C "$RUNNER_TEMP/smarttube" -c core.whitespace=cr-at-eol apply --check "$GITHUB_WORKSPACE/patches/SmartTube-32.99-CC.patch"

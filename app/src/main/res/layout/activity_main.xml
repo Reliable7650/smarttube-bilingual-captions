@@ -1,0 +1,27 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:gravity="center">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="SmartTube" android:fontFamily="sans-serif-medium" android:textSize="18sp"
+        android:letterSpacing="0.08" android:textColor="@color/amber"/>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="5dp" android:text="字幕显示" android:textSize="36sp"/>
+    <TextView android:id="@+id/detail" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="34dp" android:textColor="@color/muted" android:gravity="center"
+        android:lineSpacingExtra="5dp" android:textSize="16sp" android:minLines="2"/>
+    <LinearLayout android:id="@+id/displayModes"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:layout_marginTop="24dp"
+        android:visibility="gone">
+        <Button android:id="@+id/showBilingual" style="@style/CaptionDisplayButton" />
+        <Button android:id="@+id/showChinese" style="@style/CaptionDisplayButton" />
+        <Button android:id="@+id/showOriginal" style="@style/CaptionDisplayButton" />
+        <Button android:id="@+id/showOff" style="@style/CaptionDisplayButton" />
+    </LinearLayout>
+    <Button android:id="@+id/action" android:layout_width="260dp" android:layout_height="54dp"
+        android:layout_marginTop="24dp" android:textColor="@color/action_text" android:textSize="19sp"
+        android:background="@drawable/action_background" android:focusable="true" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="32dp" android:text="节目声音在电视上处理。中文字幕由哔哩哔哩翻译。"
+        android:textColor="@color/muted" android:textSize="14sp"/>
+</LinearLayout>

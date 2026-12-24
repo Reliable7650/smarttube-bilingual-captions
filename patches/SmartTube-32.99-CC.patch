@@ -1,0 +1,265 @@
+diff --git a/common/src/main/java/com/liskovsoft/smartyoutubetv2/common/app/models/playback/controllers/PlayerUIController.java b/common/src/main/java/com/liskovsoft/smartyoutubetv2/common/app/models/playback/controllers/PlayerUIController.java
+index 0058f0c..3e4c112 100644
+--- a/common/src/main/java/com/liskovsoft/smartyoutubetv2/common/app/models/playback/controllers/PlayerUIController.java
++++ b/common/src/main/java/com/liskovsoft/smartyoutubetv2/common/app/models/playback/controllers/PlayerUIController.java
+@@ -1,5 +1,7 @@
+ package com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers;
+ 
++import android.content.ActivityNotFoundException;
++import android.content.Intent;
+ import android.os.Handler;
+ import android.os.Looper;
+ import android.view.KeyEvent;
+@@ -82,7 +84,6 @@ public class PlayerUIController extends BasePlayerController {
+             enableUiAutoHideTimeout();
+         }
+     };
+-    private final Runnable mSetSubtitleButtonState = this::setSubtitleButtonState;
+     private final Runnable mSetPlaylistAddButtonState = this::setPlaylistAddButtonState;
+ 
+     public PlayerUIController() {
+@@ -147,46 +148,6 @@ public class PlayerUIController extends BasePlayerController {
+         return false;
+     }
+ 
+-    private void onSubtitleClicked(int buttonState) {
+-        if (getPlayer() == null) {
+-            return;
+-        }
+-
+-        boolean enabled = buttonState == PlayerUI.BUTTON_ON;
+-
+-        // First run
+-        if (FormatItem.SUBTITLE_NONE.equals(getPlayerData().getLastSubtitleFormat())) {
+-            onSubtitleLongClicked();
+-            return;
+-        }
+-
+-        // Only default in the list
+-        if (getPlayer().getSubtitleFormats() == null || getPlayer().getSubtitleFormats().size() == 1) {
+-            return;
+-        }
+-
+-        FormatItem matchedFormat = null;
+-
+-        for (FormatItem item : getPlayerData().getLastSubtitleFormats()) {
+-            if (getPlayer().getSubtitleFormats().contains(item)) {
+-                matchedFormat = item;
+-                break;
+-            }
+-        }
+-
+-        // Match found
+-        if (matchedFormat != null) {
+-            FormatItem format = enabled ? FormatItem.SUBTITLE_NONE : matchedFormat;
+-            getPlayer().setFormat(format);
+-            getPlayerData().setFormat(format);
+-            getPlayer().setButtonState(R.id.lb_control_closed_captioning, !FormatItem.SUBTITLE_NONE.equals(matchedFormat) && !enabled ? PlayerUI.BUTTON_ON : PlayerUI.BUTTON_OFF);
+-            enableSubtitleForChannel(!enabled);
+-        } else {
+-            // Match not found
+-            onSubtitleLongClicked();
+-        }
+-    }
+-
+     private void onSubtitleLongClicked() {
+         if (getPlayer() == null) {
+             return;
+@@ -199,6 +160,11 @@ public class PlayerUIController extends BasePlayerController {
+ 
+         AppDialogPresenter settingsPresenter = getAppDialogPresenter();
+ 
++        appendCaptionMode(settingsPresenter, R.string.caption_mode_bilingual, "BILINGUAL");
++        appendCaptionMode(settingsPresenter, R.string.caption_mode_chinese, "CHINESE");
++        appendCaptionMode(settingsPresenter, R.string.caption_mode_original, "ORIGINAL");
++        appendCaptionMode(settingsPresenter, R.string.caption_mode_off, "OFF");
++
+         settingsPresenter.appendSingleButton(UiOptionItem.from(subtitlesOrigCategoryTitle, optionItem -> {
+             List<FormatItem> subtitleFormats = getPlayer().getSubtitleFormats();
+             List<FormatItem> subtitleOrigFormats = Helpers.filter(subtitleFormats,
+@@ -244,7 +210,39 @@ public class PlayerUIController extends BasePlayerController {
+         OptionCategory positionCategory = AppDialogUtil.createSubtitlePositionCategory(getContext());
+         settingsPresenter.appendRadioCategory(positionCategory.title, positionCategory.options);
+ 
+-        settingsPresenter.showDialog(subtitlesOrigCategoryTitle, mSetSubtitleButtonState);
++        reportCaptionMenuVisibility(true);
++        settingsPresenter.showDialog(subtitlesOrigCategoryTitle, () -> {
++            reportCaptionMenuVisibility(false);
++            setSubtitleButtonState();
++        });
++    }
++
++    private void reportCaptionMenuVisibility(boolean visible) {
++        getContext().sendBroadcast(new Intent()
++                .setClassName("com.huzibeer.smartcaptions", "com.codedtx.livecaptions.CaptionMenuVisibility")
++                .putExtra("visible", visible));
++    }
++
++    private void appendCaptionMode(AppDialogPresenter menu, int label, String mode) {
++        menu.appendSingleButton(UiOptionItem.from(getContext().getString(label), item -> {
++            Intent command = new Intent()
++                    .setClassName("com.huzibeer.smartcaptions", "com.codedtx.livecaptions.CaptionMenuActivity")
++                    .putExtra("display", mode)
++                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION);
++            try {
++                getContext().startActivity(command);
++            } catch (ActivityNotFoundException | SecurityException error) {
++                MessageHelpers.showMessage(getContext(), R.string.caption_helper_required);
++                return;
++            }
++
++            if (isSubtitleSelected()) {
++                getPlayer().setFormat(FormatItem.SUBTITLE_NONE);
++            }
++            getPlayerData().setFormat(FormatItem.SUBTITLE_NONE);
++            enableSubtitleForChannel(false);
++            menu.closeDialog();
++        }));
+     }
+ 
+     private void onPlaylistAddClicked() {
+@@ -616,7 +614,7 @@ public class PlayerUIController extends BasePlayerController {
+         } else if (buttonId == R.id.action_playlist_add) {
+             onPlaylistAddClicked();
+         } else if (buttonId == R.id.lb_control_closed_captioning) {
+-            onSubtitleClicked(buttonState);
++            onSubtitleLongClicked();
+         } else if (buttonId == R.id.action_thumbs_down) {
+             onDislikeClicked(buttonState);
+         } else if (buttonId == R.id.action_thumbs_up) {
+diff --git a/common/src/main/java/com/liskovsoft/smartyoutubetv2/common/app/presenters/dialogs/AppUpdatePresenter.java b/common/src/main/java/com/liskovsoft/smartyoutubetv2/common/app/presenters/dialogs/AppUpdatePresenter.java
+index 7cf23d1..7cfb9e0 100644
+--- a/common/src/main/java/com/liskovsoft/smartyoutubetv2/common/app/presenters/dialogs/AppUpdatePresenter.java
++++ b/common/src/main/java/com/liskovsoft/smartyoutubetv2/common/app/presenters/dialogs/AppUpdatePresenter.java
+@@ -49,6 +49,10 @@ public class AppUpdatePresenter extends BasePresenter<Void> implements AppUpdate
+     }
+ 
+     public void start(boolean forceCheck) {
++        if (mUpdateManifestUrls.length == 0) {
++            return;
++        }
++
+         mIsForceCheck = forceCheck;
+ 
+         if (forceCheck) {
+diff --git a/common/src/main/res/values/caption_modes.xml b/common/src/main/res/values/caption_modes.xml
+new file mode 100644
+index 0000000..d1720ff
+--- /dev/null
++++ b/common/src/main/res/values/caption_modes.xml
+@@ -0,0 +1,7 @@
++<resources>
++    <string name="caption_mode_bilingual" translatable="false">双语</string>
++    <string name="caption_mode_chinese" translatable="false">仅中文</string>
++    <string name="caption_mode_original" translatable="false">仅原文</string>
++    <string name="caption_mode_off" translatable="false">关闭字幕</string>
++    <string name="caption_helper_required" translatable="false">请安装配套的双语字幕助手。</string>
++</resources>
+diff --git a/common/src/ststable/res/values/update_urls.xml b/common/src/ststable/res/values/update_urls.xml
+index 80bf351..a4ed6f0 100644
+--- a/common/src/ststable/res/values/update_urls.xml
++++ b/common/src/ststable/res/values/update_urls.xml
+@@ -1,6 +1,4 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string-array name="update_urls">
+-        <item>https://github.com/yuliskov/SmartTubeNext/releases/download/latest/smarttube_stable2.json</item>
+-    </string-array>
+-</resources>
+\ No newline at end of file
++    <string-array name="update_urls" />
++</resources>
+diff --git a/leanbackassistant/src/ststable/res/values/strings.xml b/leanbackassistant/src/ststable/res/values/strings.xml
+index 9b0e26b..8eb2aa5 100644
+--- a/leanbackassistant/src/ststable/res/values/strings.xml
++++ b/leanbackassistant/src/ststable/res/values/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+     <string name="search_label">SmartTube</string>
+     <string name="settings_description">SmartTube Videos</string>
+-    <string translatable="false" name="search_authority">org.smarttube.stable</string>
++    <string translatable="false" name="search_authority">org.smarttube.captions</string>
+ </resources>
+diff --git a/leanbackassistant/src/ststable/res/xml/searchable.xml b/leanbackassistant/src/ststable/res/xml/searchable.xml
+index 8255642..50c8f2f 100644
+--- a/leanbackassistant/src/ststable/res/xml/searchable.xml
++++ b/leanbackassistant/src/ststable/res/xml/searchable.xml
+@@ -18,9 +18,9 @@
+     android:label="@string/search_label"
+     android:icon="@drawable/lb_ic_in_app_search"
+     android:searchSettingsDescription="@string/settings_description"
+-    android:searchSuggestAuthority="org.smarttube.stable"
++    android:searchSuggestAuthority="org.smarttube.captions"
+     android:searchSuggestIntentAction="android.intent.action.VIEW"
+-    android:searchSuggestIntentData="content://org.smarttube.stable/video"
++    android:searchSuggestIntentData="content://org.smarttube.captions/video"
+     android:queryAfterZeroResults="true"
+     android:searchSuggestPath="search"
+     android:searchSuggestThreshold="0" />
+\ No newline at end of file
+diff --git a/smarttubetv/build.gradle b/smarttubetv/build.gradle
+index 1ac3e9e..c2150e2 100644
+--- a/smarttubetv/build.gradle
++++ b/smarttubetv/build.gradle
+@@ -31,8 +31,7 @@ if (keystorePropertiesFile.exists()) {
+ }
+ 
+ // The first letter of the flavor name must be in uppercase
+-if (new File("${projectDir}/google-services.json").exists() && (getGradle().getStartParameter().getTaskRequests().toString().contains("Stbeta") ||
+-        getGradle().getStartParameter().getTaskRequests().toString().contains("Ststable"))) {
++if (new File("${projectDir}/google-services.json").exists() && getGradle().getStartParameter().getTaskRequests().toString().contains("Stbeta")) {
+     // Google Services Gradle plugin (transforms google-services.json file)
+     apply plugin: 'com.google.gms.google-services'
+ 
+@@ -164,7 +163,7 @@ android {
+             targetSdkVersion project.properties.compileSdkVersion
+         }
+         ststable {
+-            applicationId "org.smarttube.stable"
++            applicationId "org.smarttube.captions"
+             targetSdkVersion project.properties.compileSdkVersion
+         }
+         stfdroid {
+@@ -242,10 +241,6 @@ dependencies {
+         transitive = true
+     }
+ 
+-    ststableImplementation('com.google.firebase:firebase-crashlytics:' + firebaseCrashlyticsVersion) {
+-        transitive = true
+-    }
+-
+     // debugImplementation 'com.squareup.leakcanary:leakcanary-android:2.14'
+ 
+     implementation 'net.gotev:speech:' + gotevSpeechVersion
+diff --git a/smarttubetv/src/main/AndroidManifest.xml b/smarttubetv/src/main/AndroidManifest.xml
+index 3a095e6..4b8731d 100644
+--- a/smarttubetv/src/main/AndroidManifest.xml
++++ b/smarttubetv/src/main/AndroidManifest.xml
+@@ -6,6 +6,7 @@
+     <!-- Shield on Android 11 speech recognizer not working fix? -->
+     <!-- https://stackoverflow.com/questions/64319117/speechrecognizer-not-available-when-targeting-android-11 -->
+     <queries>
++        <package android:name="com.huzibeer.smartcaptions" />
+         <intent>
+             <action android:name="android.speech.RecognitionService" />
+         </intent>
+@@ -16,6 +17,7 @@
+         android:protectionLevel="signature" />
+ 
+     <uses-permission android:name="${applicationId}.ACCESS_VIDEO_DATA" />
++    <uses-permission android:name="com.huzibeer.smartcaptions.CONTROL_DISPLAY" />
+     <uses-permission android:name="android.permission.INTERNET" />
+     <!-- DIAL discovery (SSDP multicast) -->
+     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+diff --git a/smarttubetv/src/ststable/res/values/strings.xml b/smarttubetv/src/ststable/res/values/strings.xml
+index fd35d71..9c90803 100644
+--- a/smarttubetv/src/ststable/res/values/strings.xml
++++ b/smarttubetv/src/ststable/res/values/strings.xml
+@@ -1,5 +1,5 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string translatable="false" name="app_name"><![CDATA[SmartTube]]></string>
+-    <string translatable="false" name="browse_title"><![CDATA[SmartTube]]></string>
++    <string translatable="false" name="app_name"><![CDATA[SmartTube 字幕版]]></string>
++    <string translatable="false" name="browse_title"><![CDATA[SmartTube 字幕版]]></string>
+ </resources>

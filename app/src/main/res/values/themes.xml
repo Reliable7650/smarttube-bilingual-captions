@@ -1,0 +1,22 @@
+<resources>
+    <style name="Theme.LiveCaptions" parent="android:Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">@color/ink</item>
+        <item name="android:colorAccent">@color/amber</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+    <style name="Theme.LiveCaptions.Menu" parent="Theme.LiveCaptions">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:backgroundDimEnabled">false</item>
+    </style>
+    <style name="CaptionDisplayButton">
+        <item name="android:layout_width">132dp</item>
+        <item name="android:layout_height">54dp</item>
+        <item name="android:layout_marginHorizontal">7dp</item>
+        <item name="android:textSize">19sp</item>
+        <item name="android:textColor">@color/action_text</item>
+        <item name="android:background">@drawable/action_background</item>
+        <item name="android:focusable">true</item>
+    </style>
+</resources>

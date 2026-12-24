@@ -1,0 +1,20 @@
+双语字幕 1.7
+Android TV Live Captions • CodeDTX, version 57d7ea0, MIT
+https://github.com/CodeDTX/android-tv-live-captions
+Adapted for SmartTube-only playback audio, a TV remote, and bilingual subtitles.
+YouTube video and live captions are read during playback and are not bundled.
+
+sherpa-onnx 2.0.4 • Apache-2.0
+https://github.com/k2-fsa/sherpa-onnx
+
+Kroko EN Community 64-L Streaming 001 • Banafo, CC BY-SA
+https://huggingface.co/Banafo/Kroko-ASR
+https://huggingface.co/Banafo/Kroko-ASR/tree/d45212aeb212dd66083dd22710c9954f40ff8cc1
+Unmodified model components extracted from the free community release.
+The publisher describes the Community models as CC BY-SA. See the upstream model card for details.
+
+Index-Translate • bilibili, online translation
+https://github.com/bilibili/Index-Translate
+
+ONNX Runtime • Microsoft, MIT
+https://github.com/microsoft/onnxruntime
