@@ -4,9 +4,13 @@
 
 SmartTube에서 재생하는 영상에 원문과 중국어 간체 자막을 함께 띄우는 Android TV용 보조 앱입니다. 영상에 제공되는 자막을 우선 사용하며, 영어 자막을 가져올 수 없을 때는 TV에서 영어 음성을 인식합니다.
 
-| TV 자막 표시 모드 | 이중 자막 예시 |
+| TV의 SmartTube CC 메뉴 | TED 영어·중국어 자막 |
 | --- | --- |
-| ![보조 앱의 네 가지 자막 표시 모드](docs/screenshots/display-modes.png) | ![원문과 중국어 자막을 함께 표시한 화면](docs/screenshots/bilingual.png) |
+| ![TV의 SmartTube CC 메뉴](docs/screenshots/tv-cc-menu.png) | ![TED 영어·중국어 자막](docs/screenshots/tv-ted-bilingual.png) |
+| **ABC News Live 이중 자막** | **PBS의 TV 내 영어 음성 인식** |
+| ![ABC News Live 이중 자막](docs/screenshots/tv-abc-live.png) | ![PBS의 TV 내 영어 음성 인식](docs/screenshots/tv-pbs-local.png) |
+
+[실제 TV 화면 6장 모두 보기](docs/tv-screenshots.md)
 
 ## 자막을 가져오는 방식
 

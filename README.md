@@ -4,9 +4,13 @@ English · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한�
 
 An Android TV companion that puts the original subtitle above its Simplified Chinese translation in SmartTube. Pick a display mode with the TV remote. The optional SmartTube patch puts all four modes at the top of the player's CC menu.
 
-| Four display modes on a Sony BRAVIA | Bilingual subtitle preview |
+| SmartTube CC menu on the TV | TED with English and Chinese |
 | --- | --- |
-| ![Bilingual, Chinese only, original only, and off in the companion's TV settings](docs/screenshots/display-modes.png) | ![A sample English line above its Simplified Chinese translation](docs/screenshots/bilingual.png) |
+| ![SmartTube CC menu on the TV](docs/screenshots/tv-cc-menu.png) | ![TED with English and Chinese](docs/screenshots/tv-ted-bilingual.png) |
+| **ABC News Live with bilingual subtitles** | **PBS with on-device English transcription** |
+| ![ABC News Live with bilingual subtitles](docs/screenshots/tv-abc-live.png) | ![PBS with on-device English transcription](docs/screenshots/tv-pbs-local.png) |
+
+[See all six TV screenshots](docs/tv-screenshots.md)
 
 ## What it does
 

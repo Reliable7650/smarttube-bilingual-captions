@@ -4,9 +4,13 @@
 
 在 Android TV 的 SmartTube 上同时看原文和简体中文字幕，用遥控器切换显示方式。选装带补丁的 SmartTube 字幕版后，四个选项直接放在播放器的 CC 菜单最上方。
 
-| 索尼电视上的四种显示方式 | 双语字幕样式 |
+| SmartTube 播放界面里的 CC 菜单 | TED 原生字幕与中文同屏 |
 | --- | --- |
-| ![字幕助手设置里的双语、仅中文、仅原文和关闭字幕](docs/screenshots/display-modes.png) | ![一条英文示例在上，简体中文在下](docs/screenshots/bilingual.png) |
+| ![SmartTube 播放界面里的 CC 菜单](docs/screenshots/tv-cc-menu.png) | ![TED 原生字幕与中文同屏](docs/screenshots/tv-ted-bilingual.png) |
+| **ABC News 直播双语字幕** | **PBS 本地听写与中文翻译** |
+| ![ABC News 直播双语字幕](docs/screenshots/tv-abc-live.png) | ![PBS 本地听写与中文翻译](docs/screenshots/tv-pbs-local.png) |
+
+[查看六张电视实拍原图](docs/tv-screenshots.md)
 
 ## 字幕怎样显示
 

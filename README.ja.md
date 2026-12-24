@@ -4,9 +4,13 @@
 
 SmartTube で再生中の動画に、原文と中国語（簡体字）の字幕を重ねて表示する Android TV 用の補助アプリです。取得できる字幕を優先し、英語字幕が見つからないときはテレビ上で英語の音声を認識します。
 
-| テレビでの表示モード | 二言語字幕の例 |
+| テレビの SmartTube CC メニュー | TED の英語と中国語の字幕 |
 | --- | --- |
-| ![補助アプリで選べる四つの字幕表示モード](docs/screenshots/display-modes.png) | ![原文と中国語の字幕を同時に表示](docs/screenshots/bilingual.png) |
+| ![テレビの SmartTube CC メニュー](docs/screenshots/tv-cc-menu.png) | ![TED の英語と中国語の字幕](docs/screenshots/tv-ted-bilingual.png) |
+| **ABC News Live の二言語字幕** | **PBS のテレビ内音声認識** |
+| ![ABC News Live の二言語字幕](docs/screenshots/tv-abc-live.png) | ![PBS のテレビ内音声認識](docs/screenshots/tv-pbs-local.png) |
+
+[テレビ実機で撮影した全6枚を見る](docs/tv-screenshots.md)
 
 ## 字幕の取得と表示
 
